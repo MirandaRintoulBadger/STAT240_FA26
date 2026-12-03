@@ -1,0 +1,76 @@
+---
+title: "Discussion 13"
+author: "Group Member Names Here"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = TRUE, message = FALSE,
+                      error = TRUE)
+
+library(tidyverse)
+```
+
+
+# Preliminaries
+
+- This file should be in `STAT240/discussion/ds13`.
+- The file `lake-monona-winters-2025.csv` should be in `STAT240/data`.
+- This assignment should be completed in your discussion groups, which can be found on the "People" tab on Canvas.
+
+The goal of today's discussion will be to use `ggplot` to investigate the two different types of linear model prediction and to practice inference on the slope coefficient.
+
+
+# Problem 1
+#### (approx. 15 minutes)
+
+Continue working with the Lake Monona freeze data from lecture where we fit a linear model on year and freeze duration.  The default behavior of `geom_smooth()` on a scatterplot is to create a band showing 95% confidence intervals around the predicted line:
+
+```{r}
+# Optional: set theme to minimal to have white background for ggplot
+theme_set(theme_minimal()) 
+
+monona <- read_csv("../../data/lake-monona-winters-2025.csv")
+
+ggplot(monona, aes(x = year1, y = duration)) +
+  geom_point() +
+  geom_smooth(method = "lm")
+```
+
+(a) Re-create the plot above without using `geom_smooth()`.  It may be useful to search the help file for `geom_ribbon()`.
+
+(b) Add another band to your plot in a different color representing prediction intervals around the line.
+
+(c) Explain *mathematically* why the prediction intervals are so much wider than the corresponding confidence intervals.  You should reference specific formulas.
+
+(d) Explain *intuitively* why the prediction intervals are so much wider than the corresponding confidence intervals.  You should consider the different goals of the two ways of doing prediction.
+
+
+# Problem 2
+#### (approx. 15 minutes)
+
+A linear model fit on $n = 48$ points of data has slope -5.97 with standard error 0.6.
+
+(a) The standard deviation of the original $x$ data is $s_x = 4.66$ and the standard deviation of the original $y$ data is $s_y = 33.59$.  Find the correlation $r$ between $x$ and $y$.
+
+(b) Find $s$, the residual standard error from the linear model.
+
+(c) Consider a test of one-sided hypotheses $H_0: \beta_1 = -4 \quad \text{versus} \quad H_A: \beta_1 > -4$.  Will the p-value be greater than 0.5 or smaller than 0.5?  Explain how you can tell without having to carry out the test.
+
+(d) Check your work in (c) by calculating the p-value.  Also calculate a two-sided p-value for hypotheses $H_0: \beta_1 = -4 \quad \text{versus} \quad H_A: \beta_1 > -4$.
+
+(e) In part (d), why is the two-sided p-value smaller than the one-sided p-value?  Provide an explanation based on the value of the estimated slope and the interpretation of the two different pairs of hypotheses.
+
+
+---
+
+# Final Exam: Thursday, December 17, 10:05 AM
+
+Use the remaining time in discussion to work on writing your cheat sheet for the final exam.  You can bring *two* standard sheets of paper with anything you want written on both sides, and you are welcome to work with others to decide what you want to put on your sheet.
+
+The final exam is cumulative, but with a focus on material from after the midterm exam.
+
+
+
+
+
